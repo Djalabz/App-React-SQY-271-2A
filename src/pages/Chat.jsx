@@ -1,29 +1,6 @@
-// Dans cette page de Chat on veut : 
 
-// Une zone d'échange des messages / Un fil de discussion
-// Une zone pour poster les messages 
-// Se concentrer sur le front pour le moment -> Ne pas hésiter à vous inspirer de services existant 
-
-// Il faudra donc une icone dans la navbar (ou ailleurs, à trouver sur MUI)
-// Il faudra mettre aussi à jour les routes 
-
-// Pour le moment on veut juste controler l'input et afficher les messages 
-// dans le fil de discussion
-// Dans cette page de Chat on veut :
- 
-// Une zone d'échange des messages / Un fil de discussion
-// Une zone pour poster les messages
-// Se concentrer sur le front pour le moment -> Ne pas hésiter à vous inspirer de services existant
- 
-// Il faudra donc une icone dans la navbar (ou ailleurs, à trouver sur MUI)
-// Il faudra mettre aussi à jour les routes
- 
-// Pour le moment on veut juste controler l'input et afficher les messages
-// dans le fil de discussion
- 
- 
- 
 import { useState } from "react"
+import { useAuth } from "../context/AuthContext"
  
 import Box from "@mui/material/Box"
 import TextField from "@mui/material/TextField"
@@ -31,11 +8,27 @@ import IconButton from "@mui/material/IconButton"
 import SendIcon from "@mui/icons-material/Send"
 import Typography from "@mui/material/Typography"
 import Avatar from "@mui/material/Avatar"
+
+// TODO :
+
+// Importer io depuis sockets.io-client 
+// Se connecter avec io -> const socket = io(url)
+
+// Avec un useEffect récupérer une fois au chargement initial l'ensemble des messages de la conversation (socket.on)
+
+// Compléter la fonction sendMessage -> qu'on vienne utiliser socket.emit pour partager le message aux autres users 
  
 function Chat() {
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState([])
  
+    let { user } = useAuth()
+
+    useEffect(() => {
+        // Ecouter les messages reçus lors de l'arrivée sur la page 
+
+    }, []) 
+
     // Envoyer un message
     function sendMessage(e) {
         e.preventDefault()
