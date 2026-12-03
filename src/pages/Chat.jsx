@@ -1,6 +1,7 @@
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useAuth } from "../context/AuthContext"
+import { io } from "socket.io-client"
  
 import Box from "@mui/material/Box"
 import TextField from "@mui/material/TextField"
@@ -17,16 +18,23 @@ import Avatar from "@mui/material/Avatar"
 // Avec un useEffect récupérer une fois au chargement initial l'ensemble des messages de la conversation (socket.on)
 
 // Compléter la fonction sendMessage -> qu'on vienne utiliser socket.emit pour partager le message aux autres users 
+
+const socket = io("http://localhost:3000")
  
 function Chat() {
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState([])
- 
+
+    // On recup les infos du user à réutiliser (id, username)
     let { user } = useAuth()
 
     useEffect(() => {
-        // Ecouter les messages reçus lors de l'arrivée sur la page 
-
+        // Ecouter les messages reçus lors de l'arrivée sur la page (socket.on)
+        // Une fois les messages recup on peut les ajouter au state 
+        socket.on("message_toClient", (data) => {
+            console.log(socket.connected)
+            setMessages(data)
+        })
     }, []) 
 
     // Envoyer un message
@@ -38,8 +46,13 @@ function Chat() {
         const newMessage = {
             content: message.trim(),
             date: new Date(),
-            avatar: "/src/uploads/avatar-cameron.webp"
+            // author: user.username,
+            // avatar: user.avatar
         }
+
+        socket.emit('message_fromClients', newMessage, (res) => {
+            console.log(res)
+        })
  
         setMessages(prev => [...prev, newMessage])
         setMessage("")

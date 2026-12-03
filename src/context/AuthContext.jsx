@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
         })
 
         response = await response.json()
-        
+
         console.log(response)
         setToken(response.accessToken)
     }
