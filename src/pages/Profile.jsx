@@ -11,7 +11,7 @@ import Button from '@mui/material/Button';
 
 import { useState, useEffect, useContext } from "react"
 
-import { useAuth } from "./context/AuthContext"
+import { useAuth } from "../context/AuthContext"
 
 import "./Profile.css"
 

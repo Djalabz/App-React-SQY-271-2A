@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react"
-import { ShopContext } from "./context/ShopContext"
+import { ShopContext } from "../context/ShopContext"
 import { useNavigate } from "react-router-dom"
 
 import "./Shop.css"
@@ -7,7 +7,6 @@ import "./Shop.css"
 // TODO :
 
 // ON veut manitenant afficher la note également sur la page de Shop
-
 
 function Shop() {
     const { products, setProducts, cart, addToCart } = useContext(ShopContext)
@@ -33,10 +32,8 @@ function Shop() {
 
     return ( 
         <>
-
             <section className="products-grid">
-
-                {products && products.map((product) => (
+                {products && products.map((product, index) => (
                     <div onClick={() => navigate("/product/" + product.id_product)} key={product.id_product} className="product-card">
                         <img src={product.image} alt={product.title} />
                         <h2>{product.title}</h2>

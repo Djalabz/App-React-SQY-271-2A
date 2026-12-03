@@ -4,8 +4,8 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useContext, useState } from "react"
 
-import { ShopContext } from "./context/ShopContext";
-import { useAuth } from "./context/AuthContext";
+import { ShopContext } from "../context/ShopContext";
+import { useAuth } from "../context/AuthContext";
 
 import DOMPurify from 'dompurify';
 

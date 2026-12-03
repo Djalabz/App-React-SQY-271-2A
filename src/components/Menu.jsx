@@ -1,36 +1,31 @@
 // Import des pages / composants 
-import Counter from "./Counter.jsx"
-import Articles from "./Articles.jsx"
-import Home from "./Home.jsx"
-import Random from "./Random.jsx"
+import Home from "../pages/Home.jsx"
+import Random from "../pages/Random.jsx"
 import Quiz from "./Quiz.jsx"
-import Api from "./Api.jsx"
-import Form from "./Form.jsx"
+import Form from "../pages/Form.jsx"
 import Todo from "./Todo.jsx"
-import Shop from "./Shop.jsx"
-import Product from "./Product.jsx"
-import Cart from "./Cart.jsx"
-import NoPage from "./NoPage.jsx"
-import Chat from "./Chat.jsx"
-import Profile from "./Profile.jsx"
+import Shop from "../pages/Shop.jsx"
+import Product from "../pages/Product.jsx"
+import Cart from "../pages/Cart.jsx"
+import NoPage from "../pages/NoPage.jsx"
+import Chat from "../pages/Chat.jsx"
+import Profile from "../pages/Profile.jsx"
 
 // Imports liés à MUI 
 import AppBar from '@mui/material/AppBar'
 import Toolbar from '@mui/material/Toolbar'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
-import MenuIcon from '@mui/icons-material/Menu'
-import cartLogo from "./assets/cart.svg"
 import LocalGroceryStoreIcon from '@mui/icons-material/LocalGroceryStore';
 import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
 import Avatar from '@mui/material/Avatar';
 
 // Imports liés au contexte
-import { ShopContext } from "./context/ShopContext.jsx"
-import { useAuth } from "./context/AuthContext.jsx"
+import { ShopContext } from "../context/ShopContext.jsx"
+import { useAuth } from "../context/AuthContext.jsx"
 
 // Import de la route protegée 
-import { PrivateRoute } from "./auth/PrivateRoute.jsx"
+import { PrivateRoute } from "../auth/PrivateRoute.jsx"
 
 // Imports liés au routeur
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
@@ -59,8 +54,6 @@ function Menu() {
             {/* Navigation */}
             <AppBar sx={{ 'display' : (!isAuthenticated) ? 'none' : 'flex' , 'justifyContent' : 'center' }}  className="app-bar" position="static">
                 <Toolbar>
-
-                    
                     <div>
                         <Link to="/profile"><Avatar sx={{ width: "2.5rem", height : "2.5rem", margin: "auto" }} alt="" src="/src/uploads/avatar-cameron.webp" /></Link>
                     </div>
@@ -106,10 +99,7 @@ function Menu() {
                         <Route element={ <PrivateRoute /> } >
                             <Route path="/" element={<Home />} />
                             <Route path="/random" element={<Random />} />
-                            <Route path="/articles" element={<Articles />} />
-                            <Route path="/counter" element={<Counter />} />
                             <Route path="/quiz" element={<Quiz />} />
-                            <Route path="/api" element={<Api />} />
                             <Route path="/todo" element={<Todo />} />
                             <Route path="/shop" element={<Shop />} />
                             <Route path="/product/:id" element={<Product />} />

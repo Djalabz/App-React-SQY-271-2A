@@ -13,7 +13,7 @@
 // Utiliser .map pour parcourir le json du Quiz
 
 import { useState } from "react";
-import quiz from "./data/quiz-yvelines.json"
+import quiz from "../data/quiz-yvelines.json"
 
 function Quiz() {
     // Nos différents states nécessaires au quiz

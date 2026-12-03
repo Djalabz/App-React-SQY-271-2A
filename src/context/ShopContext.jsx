@@ -42,14 +42,15 @@ export const ShopContextProvider = ({ children }) => {
     }
 
     // // On vient vérifier la qty, -1 ou on supprime le produit selon
-    // function deleteFromCart() {
-    //     // Imlpémenter cette fonctionnalité 
-    // }
+    function deleteFromCart(product) {
+        let newCart = cart.filter((item) => item.id == product.id )
+        setCart(newCart)
+    }
 
     const ShopContextValues = {
         products, 
         setProducts,
-        cart, setCart, addToCart,
+        cart, setCart, addToCart, deleteFromCart,
         product, setProduct, ratings, setProductRating
     }
 

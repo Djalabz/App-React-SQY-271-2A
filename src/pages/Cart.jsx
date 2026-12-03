@@ -8,12 +8,12 @@
 
 // On doit pouvoir accéder au panier en cliquant sur son icone 
 
-import { ShopContext } from "./context/ShopContext";
+import { ShopContext } from "../context/ShopContext";
 import { useContext } from "react"
 
 function Cart() {
 
-    let { cart, setCart } = useContext(ShopContext)
+    let { cart, deleteFromCart } = useContext(ShopContext)
 
     return ( 
         <>

@@ -1,9 +1,12 @@
 // Imports de composants 
-import Menu from "./Menu.jsx"
+import Menu from "../components/Menu.jsx"
 
 // Import du ShopContext Provider 
-import { ShopContextProvider } from "./context/ShopContext.jsx"
-import { AuthProvider } from "./context/AuthContext.jsx"
+import { ShopContextProvider } from "../context/ShopContext.jsx"
+import { AuthProvider } from "../context/AuthContext.jsx"
+
+
+// Réorganiser les fichiers/dossiers -> Les pages (qui peuvent inclure plusieurs components) dans /pages et les components (réutilisables) dans /components
 
 // TODO GLOBALE : 
 

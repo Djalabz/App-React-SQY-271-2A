@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router"
-import { useAuth } from "./context/AuthContext"
+import { useAuth } from "../context/AuthContext"
 
 // Imports MUI 
 import Box from '@mui/material/Box';
