@@ -30,11 +30,11 @@ import "./Product.css"
 function Product() {
     const [comment, setComment] = useState("")
     const [comments, setComments] = useState([])
-
-    let { logout } = useAuth()
+    let { logout, refreshAccessToken } = useAuth()
     let { products, product, setProduct, ratings, setProductRating } = useContext(ShopContext)
     let token = localStorage.getItem("token")
     let params = useParams()
+
 
     // On vient chercher dans le state des produits (products) celui qui possède bien l'id recup dans les params de l'URL
     useEffect(() => {
@@ -105,15 +105,26 @@ function Product() {
             })
             .then(results => results.json())
             .then(data => {
+                if (data.message == "Token est invalide") {
 
-                console.log(data)
-                let { user } = data
+                    refreshAccessToken()
+                    
+                } else {
+                    let { user } = data
 
-                setComments([ ... comments, { username : user.username, comment: comment, date : Date.now() } ])
-                setComment("")
-
+                    setComments([ ... comments, { username : user.username, comment: comment, date : Date.now() } ])
+                    setComment("")
+                }
             })
-            .catch(err => console.log(err))
+            .catch(err => 
+                {
+                    console.log("dabns le err" + err)
+
+                    if (err.status === 401) {
+                        refreshAccessToken()
+                    }
+                }
+            )
         }
     }
 

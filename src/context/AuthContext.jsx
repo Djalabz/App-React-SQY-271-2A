@@ -19,13 +19,13 @@ export function AuthProvider({ children }) {
     const [token, setToken] = useState(() => localStorage.getItem('token'))
     const [user, setUser] = useState(null)
 
-    const { decodedToken } = useJwt(token)
+    // const { decodedToken } = useJwt(token)
 
     // TODO : Décrypter le token avec JWT Decode, une dépendance à ajouter avec npm afin d'ajouter les infos de base de user au state
     useEffect(() => {
         if (token) {
             try {
-                setUser(decodedToken)
+                setUser(useJwt(token))
             } catch(err) {
                 // Il faudrait idéalement logout la personne
                 console.log(err)
@@ -38,8 +38,18 @@ export function AuthProvider({ children }) {
     // et qu'il correspond bien à notre user 
     const isAuthenticated = !!token
 
-    function refreshAccessToken() {
+    async function refreshAccessToken() {
+        console.log("in function")
         // Logique de rafraichissement du JWT access
+        let response = await fetch("http://localhost:3000/user/refresh",{ 
+            method: "POST", 
+            credentials: "include"
+        })
+
+        response = await response.json()
+        
+        console.log(response)
+        setToken(response.accessToken)
     }
 
     // Fonction de logout réutilisable
@@ -57,7 +67,7 @@ export function AuthProvider({ children }) {
         token, setToken, 
         user, setUser, 
         isAuthenticated,
-        logout
+        logout, refreshAccessToken
     }
 
     return <AuthContext.Provider value={AuthContextValues}>{children}</AuthContext.Provider>

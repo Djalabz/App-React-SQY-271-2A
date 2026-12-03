@@ -86,7 +86,8 @@ function Form() {
         let url = (view === "signup") ? "http://localhost:3000/user/signup" : "http://localhost:3000/user/login"
 
         fetch(url, {
-            method: "POST", 
+            method: "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json",
             },
