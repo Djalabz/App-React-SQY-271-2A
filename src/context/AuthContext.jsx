@@ -21,10 +21,6 @@ export function AuthProvider({ children }) {
 
     const { decodedToken } = useJwt(token)
 
-    // Rajouter un useEffect -> à chaque fois que la valeur de token (le payload) change on récupère celui-ci 
-    // on le convertir depuis JSON et on crée un state avec le USer qui contient les infos liées au User dans le token 
-    // Si on ne parvient pas à recup les infos, ou une erreur, on logout 
-
     // TODO : Décrypter le token avec JWT Decode, une dépendance à ajouter avec npm afin d'ajouter les infos de base de user au state
     useEffect(() => {
         if (token) {
@@ -37,14 +33,14 @@ export function AuthProvider({ children }) {
         }
     }, [token]) 
 
-    // Si on a bien un token valable dans notre state dans ce cas on veut retourner True dans une variable de 
-    // type isAuthenticated sinon False. La valeur de cette variable nous ervira à déterminer si on autorise ou pas le user 
-    // à accéder à une route protégée 
-
-    // Création de la variable isAuthenticated qui contiendra un booléen -> Vrai si token, Faux sinon 
-    // Ici l'utilisation de !! va changer la variable en booléen (ça va permettre d'afficher false pouyr les valeurs null, undefined et "")
+    // A terme améliorer le système de token, ici on ne vérifie pas le contenu mais seulement qu'il y a bien un 
+    // élément en LS qui s'appelle token mais c'est tout ce qu'on vérifie... Idéalement il faudrait vérifier que c'est bien un JWT 
+    // et qu'il correspond bien à notre user 
     const isAuthenticated = !!token
-    // const isAuthenticated = Boolean(token)
+
+    function refreshAccessToken() {
+        // Logique de rafraichissement du JWT access
+    }
 
     // Fonction de logout réutilisable
     function logout() {

@@ -1,15 +1,20 @@
 import { useState, useEffect, useContext } from "react"
 import { ShopContext } from "../context/ShopContext"
+import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
 
 import "./Shop.css"
 
 // TODO :
 
-// ON veut manitenant afficher la note également sur la page de Shop
+// A l'aide d'une requete API en POST -> vers /user/refresh 
+// Préciser pour credentials : include (pour etre sur d'envoyer le cookie si configuré en httpOnly)
 
 function Shop() {
     const { products, setProducts, cart, addToCart } = useContext(ShopContext)
+    const { user } = useAuth()
+
+    console.log(user)
 
     let navigate = useNavigate()
 
